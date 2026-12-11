@@ -20,6 +20,12 @@
         flavor = "hold-preferred";
 };
 
+&caps_word {
+        no-default-keys;
+        shift-list = <DV_A DV_B DV_C DV_D DV_E DV_F DV_G DV_H DV_I DV_J DV_K DV_L DV_M DV_N DV_O DV_P DV_Q DV_R DV_S DV_T DV_U DV_V DV_W DV_X DV_Y DV_Z DV_MINUS>;
+        continue-list = <N0 N1 N2 N3 N4 N5 N6 N7 N8 N9 UNDERSCORE BSPC DEL>;
+};
+
 / {
         behaviors {
                 comma_excl: comma_excl {
@@ -54,6 +60,11 @@
 
         combos {
                 compatible = "zmk,combos";
+                combo_shift_shift {
+                        timeout-ms = <50>;
+                        key-positions = <24 35>;
+                        bindings = <&caps_word>;
+                };
                 combo_dotdot_slash {
                         timeout-ms = <50>;
                         key-positions = <3 11>;
